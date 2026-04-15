@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | AMP Activity Predictor</title>
+
+<style>
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+background:linear-gradient(to right,#1e3c72,#2a5298);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* LOGIN CARD */
+
+.login-card{
+background:white;
+padding:45px;
+width:380px;
+border-radius:15px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+text-align:center;
+position:relative;
+}
+
+h1{
+color:#1e88e5;
+margin-bottom:10px;
+}
+
+.brand{
+font-size:14px;
+color:#888;
+margin-bottom:20px;
+}
+
+p{
+color:#555;
+margin-bottom:25px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+/* LOGIN BUTTON */
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+background:#1e88e5;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1565c0;
+}
+
+/* SIGNUP */
+
+.signup-link{
+margin-top:18px;
+font-size:14px;
+}
+
+.signup-link a{
+color:#1e88e5;
+text-decoration:none;
+font-weight:600;
+}
+
+.signup-link a:hover{
+text-decoration:underline;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot{
+text-align:right;
+font-size:13px;
+margin-top:-5px;
+cursor:pointer;
+color:#1e88e5;
+}
+
+.forgot:hover{
+text-decoration:underline;
+}
+
+/* RESET BOX */
+
+.reset-box{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#f5f7fb;
+border-radius:10px;
+border:1px solid #e0e0e0;
+animation:fadeIn 0.4s;
+}
+
+.reset-box h4{
+margin-top:0;
+font-size:16px;
+color:#333;
+}
+
+.reset-box button{
+background:#43a047;
+}
+
+.reset-box button:hover{
+background:#2e7d32;
+}
+
+/* TOAST */
+
+#toast-container{
+position:absolute;
+top:-60px;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+}
+
+.toast{
+padding:12px;
+border-radius:8px;
+font-size:14px;
+margin-bottom:10px;
+animation:fadeIn 0.4s, fadeOut 0.5s 3.5s forwards;
+}
+
+.toast.success{
+background:#4caf50;
+color:white;
+}
+
+.toast.error{
+background:#f44336;
+color:white;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(-10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeOut{
+to{opacity:0;transform:translateY(-10px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+<h1>🧬 AMP Predictor</h1>
+
+<div class="brand">
+Hybrid Transformer + XGBoost Model
+</div>
+
+<p>Login to access peptide activity prediction dashboard</p>
+
+<!-- TOAST MESSAGES -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div id="toast-container">
+{% for category, message in messages %}
+<div class="toast {{ category }}">
+{{ message }}
+</div>
+{% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!-- LOGIN FORM -->
+
+<form method="POST">
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<div class="forgot" onclick="toggleReset()">
+Forgot password?
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<!-- RESET PASSWORD FORM -->
+
+<div id="resetForm" class="reset-box">
+
+<h4>Reset Password</h4>
+
+<form action="{{ url_for('forgot_password') }}" method="POST">
+
+<input type="text" name="username" placeholder="Enter your username" required>
+
+<button type="submit">Send Reset Link</button>
+
+</form>
+
+</div>
+
+<div class="signup-link">
+Don't have an account?
+<a href="{{ url_for('signup') }}">Create one</a>
+</div>
+
+</div>
+
+<script>
+
+/* Toggle Reset Form */
+
+function toggleReset(){
+
+let form=document.getElementById("resetForm");
+
+if(form.style.display==="block"){
+form.style.display="none";
+}
+else{
+form.style.display="block";
+}
+
+}
+
+/* Hide toast automatically */
+
+setTimeout(function(){
+
+let toast=document.getElementById("toast-container");
+
+if(toast){
+toast.style.display="none";
+}
+
+},4000);
+
+
+/* Prevent toast on page refresh */
+
+if (window.history.replaceState) {
+window.history.replaceState(null, null, window.location.href);
+}
+
+</script>
+
+</body>
+</html>

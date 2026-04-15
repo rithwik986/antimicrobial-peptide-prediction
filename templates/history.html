@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History | Hybrid AMP Model</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #eef2f8;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #0f3d73;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f5f7fb;
+            padding: 12px;
+            font-size: 13px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .active {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .inactive {
+            color: #c62828;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b71c1c;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+
+        .navbar {
+            background: #1e4a7b;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropbtn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* DROPDOWN */
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background: white;
+            min-width: 160px;
+            border-radius: 8px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .dropdown-content a:hover {
+            background: #f4f7fc;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+        <div class="nav-left">
+            🧬 Hybrid AMP Activity Predictor – E.coli
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('predict') }}">Predict</a>
+            <div class="dropdown">
+                <button onclick="toggleDropdown()" class="dropbtn">
+                    👤 {{ username }} ▼
+                </button>
+                <div id="userDropdown" class="dropdown-content">
+                    <a href="{{ url_for('history') }}">History</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+<div class="container">
+    <div class="card">
+
+        <h2>Prediction History</h2>
+        <div class="subtitle">
+            Stored results from the Hybrid Transformer + PCA + XGBoost AMP Activity Model
+        </div>
+
+        {% if predictions %}
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Sequence</th>
+                <th>Probability (%)</th>
+                <th>Label</th>
+                <th>Action</th>
+            </tr>
+
+            {% for p in predictions %}
+            <tr>
+                <td>{{ p.created_at }}</td>
+                <td style="font-family: monospace;">{{ p.sequence }}</td>
+                <td>{{ p.probability }}</td>
+
+                <td>
+                    {% if p.label == "ACTIVE" %}
+                        <span class="active">ACTIVE</span>
+                    {% else %}
+                        <span class="inactive">INACTIVE</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <form action="{{ url_for('delete_prediction', pred_id=p.id) }}" 
+                          method="POST"
+                          style="display:inline;">
+                        <button type="submit"
+                                class="delete-btn"
+                                onclick="return confirm('Delete this prediction?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% else %}
+            <div class="no-data">
+                No prediction history available.<br><br>
+                Run a new prediction to generate results.
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+</body>
+<script>
+function toggleDropdown() {
+    document.getElementById("userDropdown").style.display =
+        document.getElementById("userDropdown").style.display === "block"
+        ? "none"
+        : "block";
+}
+
+window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn')) {
+        let dropdown = document.getElementById("userDropdown");
+        if (dropdown && dropdown.style.display === "block") {
+            dropdown.style.display = "none";
+        }
+    }
+}
+</script>
+</html>

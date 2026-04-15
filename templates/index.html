@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hybrid AMP Activity Predictor – Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f4f7fc;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #1e4a7b;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropbtn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* DROPDOWN */
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background: white;
+            min-width: 160px;
+            border-radius: 8px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .dropdown-content a:hover {
+            background: #f4f7fc;
+        }
+
+        .hero {
+            max-width: 1000px;
+            margin: 120px auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            background: #1e88e5;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="nav-left">
+            🧬 Hybrid AMP Activity Predictor – E.coli
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('predict') }}">Predict</a>
+
+            <div class="dropdown">
+                <button onclick="toggleDropdown()" class="dropbtn">
+                    👤 {{ username }} ▼
+                </button>
+
+                <div id="userDropdown" class="dropdown-content">
+                    <a href="{{ url_for('history') }}">History</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="hero">
+        <h1>Welcome to Hybrid AMP Activity Predictor</h1>
+        <p>
+            Deep Learning + Classical ML framework using ProtBERT, PCA, and XGBoost
+            for MIC-based antimicrobial peptide activity prediction against E.coli.
+        </p>
+
+        <a href="{{ url_for('predict') }}" class="btn">Start Prediction</a>
+    </div>
+
+</body>
+<script>
+function toggleDropdown() {
+    document.getElementById("userDropdown").style.display =
+        document.getElementById("userDropdown").style.display === "block"
+        ? "none"
+        : "block";
+}
+
+window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn')) {
+        let dropdown = document.getElementById("userDropdown");
+        if (dropdown && dropdown.style.display === "block") {
+            dropdown.style.display = "none";
+        }
+    }
+}
+</script>
+
+</html>
